@@ -28,6 +28,7 @@ docker run --rm --network hadoop_net_pet \
   -e KAFKA_BOOTSTRAP_HOST=kafka:9092 \
   -e KAFKA_TOPIC=bicing_abastecimiento_ellocobryan \
   python:3.11-slim bash -lc 'pip install -q requests kafka-python && python productor_citybikes.py'
+```
 ---
 
 ## 3. Resultados obtenidos (Corte `2026-12-03 18:48:15 UTC`)
