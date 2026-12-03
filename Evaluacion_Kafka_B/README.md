@@ -3,8 +3,8 @@
 - **Estudiante:** Bryan Jesús Carrasco Loyola
 - **Usuario GitHub:** `ellocobryan`
 - **Asignatura:** Big Data — INACAP
-- **Fuente de datos:** API REST CityBikes (`https://api.citybik.es/gbfs/2/bicing/station_status.json`)
-- **Dashboard público (Looker Studio):** https://datastudio.google.com/reporting/a7616eab-d6fc-4d23-b66b-444a50f1d850
+- **Fuente de datos:** API REST CityBikes (`[https://api.citybik.es/gbfs/2/bicing/station_status.json](https://api.citybik.es/gbfs/2/bicing/station_status.json)`)
+- **Dashboard público (Looker Studio):** [https://datastudio.google.com/reporting/a7616eab-d6fc-4d23-b66b-444a50f1d850](https://datastudio.google.com/reporting/a7616eab-d6fc-4d23-b66b-444a50f1d850)
 
 ---
 
@@ -21,7 +21,7 @@
 ### Crear el tópico en Kafka
 ```bash
 docker exec kafka bash -lc 'kafka-topics --bootstrap-server localhost:9092 --create --topic bicing_abastecimiento_ellocobryan --partitions 3 --replication-factor 1'
-docker cp Evaluacion_Kafka_B/procesamiento_spark.py spark-master:/tmp/procesamiento_spark.py
+
 docker exec -it spark-master bash -lc '/spark/bin/spark-submit --master "local[1]" --packages org.apache.spark:spark-sql-kafka-0-10_2.11:2.4.0 /tmp/procesamiento_spark.py'
 docker run --rm --network hadoop_net_pet \
   -v $(pwd)/Evaluacion_Kafka_B:/app -w /app \
